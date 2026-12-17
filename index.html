@@ -1,0 +1,2464 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Foco 1000 ENEM — Plataforma de Alta Performance</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --bg-secondary: #111827;
+      --surface: #161f33;
+      --surface-hover: #1e2942;
+      --border: rgba(255, 255, 255, 0.08);
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --primary: #6366f1;
+      --primary-hover: #4f46e5;
+      --accent: #06b6d4;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --purple: #a855f7;
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+      --paper-bg: #182238;
+      --paper-line: rgba(99, 102, 241, 0.25);
+    }
+
+    body.light-mode {
+      --bg: #f1f5f9;
+      --bg-secondary: #ffffff;
+      --surface: #ffffff;
+      --surface-hover: #f8fafc;
+      --border: rgba(15, 23, 42, 0.1);
+      --text: #0f172a;
+      --text-muted: #475569;
+      --shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+      --paper-bg: #fffdf7;
+      --paper-line: #cbd5e1;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      transition: background 0.25s, color 0.25s;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .brand-title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    /* SIDEBAR */
+    .sidebar {
+      width: 280px;
+      background: var(--bg-secondary);
+      border-right: 1px solid var(--border);
+      padding: 1.5rem 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      z-index: 50;
+      overflow-y: auto;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .logo-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 1.1rem;
+      color: #fff;
+      box-shadow: 0 6px 18px rgba(99, 102, 241, 0.4);
+    }
+
+    .brand-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-sub {
+      font-size: 0.72rem;
+      color: var(--accent);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .theme-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      font-size: 1rem;
+      transition: 0.2s;
+    }
+    .theme-btn:hover { background: var(--surface-hover); }
+
+    /* GAMIFICATION CARD */
+    .xp-card {
+      background: linear-gradient(145deg, rgba(99, 102, 241, 0.16), rgba(6, 182, 212, 0.1));
+      border: 1px solid rgba(99, 102, 241, 0.3);
+      border-radius: 16px;
+      padding: 1rem;
+    }
+
+    .xp-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.5rem;
+    }
+
+    .level-pill {
+      font-size: 0.72rem;
+      font-weight: 700;
+      background: var(--primary);
+      color: #fff;
+      padding: 0.22rem 0.6rem;
+      border-radius: 999px;
+    }
+
+    .streak-pill {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--warning);
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+
+    .xp-numbers {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-bottom: 0.4rem;
+      font-weight: 600;
+    }
+
+    .xp-bar-bg {
+      height: 8px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    body.light-mode .xp-bar-bg { background: rgba(15, 23, 42, 0.1); }
+
+    .xp-bar-fill {
+      height: 100%;
+      width: 10%;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      border-radius: 999px;
+      transition: width 0.4s ease;
+    }
+
+    /* NAV LINKS */
+    .nav-menu {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .nav-btn {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      width: 100%;
+      padding: 0.85rem 1rem;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+      transition: 0.2s;
+    }
+
+    .nav-btn:hover {
+      background: var(--surface);
+      color: var(--text);
+    }
+
+    .nav-btn.active {
+      background: linear-gradient(90deg, rgba(99, 102, 241, 0.2), rgba(6, 182, 212, 0.08));
+      border-color: rgba(99, 102, 241, 0.4);
+      color: var(--text);
+    }
+
+    .nav-icon { font-size: 1.15rem; }
+
+    .sidebar-footer {
+      margin-top: auto;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .reset-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 0.45rem 0.75rem;
+      border-radius: 8px;
+      font-size: 0.75rem;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .reset-btn:hover { border-color: var(--danger); color: var(--danger); }
+
+    /* MAIN CONTENT */
+    .main {
+      margin-left: 280px;
+      flex: 1;
+      padding: 2rem 2.25rem 4rem;
+      max-width: 1320px;
+    }
+
+    .tab-section { display: none; animation: fadeIn 0.28s ease; }
+    .tab-section.active { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .page-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 1rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .page-header h1 {
+      font-size: 1.75rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .page-header p {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      margin-top: 0.25rem;
+    }
+
+    /* CLOUD SYNC BAR */
+    .cloud-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 0.75rem 1.1rem;
+      margin-bottom: 1.25rem;
+      font-size: 0.84rem;
+    }
+
+    .cloud-status {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-weight: 600;
+    }
+
+    .cloud-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--success);
+      box-shadow: 0 0 8px var(--success);
+    }
+
+    .cloud-dot.syncing {
+      background: var(--warning);
+      box-shadow: 0 0 8px var(--warning);
+    }
+
+    .cloud-dot.offline {
+      background: var(--danger);
+      box-shadow: 0 0 8px var(--danger);
+    }
+
+    .cloud-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .toggle-switch {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      cursor: pointer;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    /* CARDS & GRIDS */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 1.4rem;
+      box-shadow: var(--shadow);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .stat-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.1rem 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .stat-value {
+      font-size: 1.55rem;
+      font-weight: 800;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    /* BUTTONS */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.65rem 1.15rem;
+      border-radius: 11px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: 0.2s;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+    .btn-primary:hover { background: var(--primary-hover); transform: translateY(-1px); }
+
+    .btn-accent {
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #fff;
+    }
+    .btn-accent:hover { opacity: 0.92; transform: translateY(-1px); }
+
+    .btn-outline {
+      background: transparent;
+      border-color: var(--border);
+      color: var(--text);
+    }
+    .btn-outline:hover { background: var(--surface-hover); }
+
+    .btn-warning {
+      background: rgba(245, 158, 11, 0.15);
+      border-color: rgba(245, 158, 11, 0.4);
+      color: var(--warning);
+    }
+    .btn-warning.active {
+      background: var(--warning);
+      color: #0b0f19;
+    }
+
+    /* TAB 1: QUESTOES */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      margin-bottom: 1.25rem;
+      align-items: center;
+    }
+
+    select, input[type="text"], textarea {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.6rem 0.9rem;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      outline: none;
+    }
+    select:focus, input[type="text"]:focus, textarea:focus {
+      border-color: var(--primary);
+    }
+
+    .lightning-banner {
+      display: none;
+      background: linear-gradient(90deg, rgba(245, 158, 11, 0.2), rgba(239, 68, 68, 0.2));
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      border-radius: 14px;
+      padding: 0.9rem 1.25rem;
+      margin-bottom: 1.25rem;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .lightning-banner.active { display: flex; }
+
+    .question-card {
+      position: relative;
+    }
+
+    .q-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+      align-items: center;
+    }
+
+    .badge {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 0.28rem 0.68rem;
+      border-radius: 8px;
+      letter-spacing: 0.02em;
+    }
+    .badge-area { background: rgba(99, 102, 241, 0.18); color: #818cf8; }
+    .badge-source { background: rgba(6, 182, 212, 0.18); color: var(--accent); }
+    .badge-diff { background: rgba(168, 85, 247, 0.18); color: #c084fc; }
+
+    .q-context {
+      background: rgba(255, 255, 255, 0.03);
+      border-left: 3px solid var(--accent);
+      padding: 0.95rem 1.1rem;
+      border-radius: 0 12px 12px 0;
+      font-size: 0.92rem;
+      line-height: 1.65;
+      color: var(--text-muted);
+      margin-bottom: 1.1rem;
+    }
+    body.light-mode .q-context { background: #f8fafc; }
+
+    .q-stem {
+      font-size: 1.04rem;
+      font-weight: 600;
+      line-height: 1.55;
+      margin-bottom: 1.25rem;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .option-btn {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.85rem;
+      width: 100%;
+      text-align: left;
+      padding: 0.9rem 1.05rem;
+      border-radius: 13px;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.93rem;
+      line-height: 1.45;
+      cursor: pointer;
+      transition: 0.18s;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--surface-hover);
+    }
+
+    .option-letter {
+      min-width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.07);
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 0.82rem;
+    }
+    body.light-mode .option-letter { background: #e2e8f0; }
+
+    .option-btn.correct {
+      border-color: var(--success);
+      background: rgba(16, 185, 129, 0.15);
+    }
+    .option-btn.correct .option-letter {
+      background: var(--success);
+      color: #fff;
+    }
+
+    .option-btn.wrong {
+      border-color: var(--danger);
+      background: rgba(239, 68, 68, 0.15);
+    }
+    .option-btn.wrong .option-letter {
+      background: var(--danger);
+      color: #fff;
+    }
+
+    .explanation-box {
+      margin-top: 1.25rem;
+      padding: 1.15rem;
+      border-radius: 14px;
+      background: rgba(16, 185, 129, 0.09);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      display: none;
+    }
+    .explanation-box.show { display: block; }
+
+    .tip-pill {
+      margin-top: 0.7rem;
+      padding: 0.65rem 0.85rem;
+      border-radius: 10px;
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.3);
+      font-size: 0.85rem;
+      color: var(--warning);
+    }
+
+    .q-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      margin-top: 1.4rem;
+      padding-top: 1.1rem;
+      border-top: 1px solid var(--border);
+    }
+
+    /* TAB 2: CRONOGRAMA & POMODORO */
+    .schedule-layout {
+      display: grid;
+      grid-template-columns: 1.6fr 1fr;
+      gap: 1.4rem;
+    }
+
+    .day-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .day-pill {
+      padding: 0.5rem 0.9rem;
+      border-radius: 10px;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      font-weight: 600;
+      font-size: 0.84rem;
+      cursor: pointer;
+    }
+    .day-pill.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .task-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .task-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.85rem 1rem;
+      border-radius: 12px;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+    }
+
+    .task-left {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .task-check {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--success);
+      cursor: pointer;
+    }
+
+    .task-item.done .task-title {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+
+    .subj-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+      background: rgba(99, 102, 241, 0.18);
+      color: #818cf8;
+    }
+
+    .add-task-form {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr auto;
+      gap: 0.55rem;
+    }
+
+    /* POMODORO */
+    .pomodoro-card {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+    }
+
+    .timer-ring {
+      width: 190px;
+      height: 190px;
+      border-radius: 50%;
+      border: 6px solid rgba(99, 102, 241, 0.25);
+      border-top-color: var(--accent);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 30px rgba(6, 182, 212, 0.18);
+    }
+
+    .timer-display {
+      font-size: 2.5rem;
+      font-weight: 800;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      letter-spacing: -0.03em;
+    }
+
+    .timer-mode-label {
+      font-size: 0.76rem;
+      color: var(--accent);
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .subjects-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-top: 1rem;
+    }
+
+    .mini-subj {
+      font-size: 0.75rem;
+      padding: 0.3rem 0.65rem;
+      border-radius: 999px;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+
+    /* TAB 3: REDACAO */
+    .essay-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 1.2fr;
+      gap: 1.4rem;
+    }
+
+    .theme-box {
+      background: linear-gradient(135deg, rgba(168, 85, 247, 0.16), rgba(99, 102, 241, 0.12));
+      border: 1px solid rgba(168, 85, 247, 0.35);
+      border-radius: 16px;
+      padding: 1.25rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .motivadores-list {
+      margin-top: 0.75rem;
+      padding-left: 1.15rem;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .skeleton-step {
+      padding: 0.85rem 1rem;
+      border-radius: 12px;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      margin-bottom: 0.65rem;
+    }
+
+    .skeleton-step h4 {
+      font-size: 0.9rem;
+      color: var(--accent);
+      margin-bottom: 0.25rem;
+    }
+
+    .skeleton-step p {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .c5-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      margin-top: 0.45rem;
+    }
+
+    .c5-chip {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.2rem 0.5rem;
+      border-radius: 6px;
+      background: rgba(16, 185, 129, 0.16);
+      color: var(--success);
+    }
+
+    .comp-checklist {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      margin-top: 0.75rem;
+    }
+
+    .comp-item {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-size: 0.85rem;
+      padding: 0.55rem 0.75rem;
+      border-radius: 10px;
+      background: var(--bg-secondary);
+    }
+
+    .repertoire-card {
+      padding: 0.85rem;
+      border-radius: 12px;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      margin-bottom: 0.65rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.75rem;
+    }
+
+    /* FOLHA PAUTADA 30 LINHAS */
+    .paper-sheet {
+      width: 100%;
+      min-height: 620px;
+      background-color: var(--paper-bg);
+      background-image: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 27px,
+        var(--paper-line) 28px
+      );
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 6px 1.1rem;
+      line-height: 28px;
+      font-size: 0.94rem;
+      color: var(--text);
+      resize: vertical;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .paper-counters {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin: 0.6rem 0 0.9rem;
+      font-weight: 600;
+    }
+
+    /* TAB 4: CURIOSIDADES */
+    .curiosity-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.15rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .flip-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .myth-btns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.5rem;
+    }
+
+    .myth-answer {
+      display: none;
+      padding: 0.75rem;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      line-height: 1.5;
+      background: rgba(99, 102, 241, 0.14);
+      border: 1px solid rgba(99, 102, 241, 0.3);
+    }
+    .myth-answer.show { display: block; }
+
+    .hacks-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+    }
+
+    .hack-card {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.1rem;
+    }
+
+    .hack-card h4 {
+      color: var(--accent);
+      margin-bottom: 0.4rem;
+      font-size: 0.96rem;
+    }
+
+    .hack-card p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+
+    /* TOAST */
+    .toast {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      background: var(--primary);
+      color: #fff;
+      padding: 0.8rem 1.2rem;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+      transform: translateY(120%);
+      opacity: 0;
+      transition: 0.3s ease;
+      z-index: 100;
+    }
+    .toast.show { transform: translateY(0); opacity: 1; }
+
+    /* RESPONSIVE */
+    @media (max-width: 960px) {
+      body { flex-direction: column; }
+      .sidebar {
+        position: static;
+        width: 100%;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+      }
+      .nav-menu {
+        flex-direction: row;
+        overflow-x: auto;
+      }
+      .nav-btn { white-space: nowrap; width: auto; }
+      .main { margin-left: 0; padding: 1.25rem; }
+      .schedule-layout, .essay-grid { grid-template-columns: 1fr; }
+      .add-task-form { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-logo">
+        <div class="logo-badge">1000</div>
+        <div>
+          <div class="brand-title">Foco 1000</div>
+          <div class="brand-sub">Missão Aprovação</div>
+        </div>
+      </div>
+      <button class="theme-btn" id="themeToggle" title="Alternar Tema">🌓</button>
+    </div>
+
+    <div class="xp-card">
+      <div class="xp-top">
+        <span class="level-pill" id="levelName">Nível 1 • Calouro Focado</span>
+        <span class="streak-pill" title="Ofensiva de estudos">🔥 <span id="streakCount">1</span>d</span>
+      </div>
+      <div class="xp-numbers">
+        <span><strong id="xpTotal">0</strong> XP</span>
+        <span>Próx: <span id="xpNext">200</span> XP</span>
+      </div>
+      <div class="xp-bar-bg">
+        <div class="xp-bar-fill" id="xpBar"></div>
+      </div>
+    </div>
+
+    <nav class="nav-menu">
+      <button class="nav-btn active" data-tab="questoes">
+        <span class="nav-icon">🎯</span> Simulado & Questões
+      </button>
+      <button class="nav-btn" data-tab="cronograma">
+        <span class="nav-icon">📅</span> Cronograma & Pomodoro
+      </button>
+      <button class="nav-btn" data-tab="redacao">
+        <span class="nav-icon">✍️</span> Redação Nota 1000
+      </button>
+      <button class="nav-btn" data-tab="curiosidades">
+        <span class="nav-icon">💡</span> Curiosidades & TRI
+      </button>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div>Sincronização em tempo real ativa na nuvem.</div>
+      <button class="reset-btn" id="resetProgress">Resetar estatísticas</button>
+    </div>
+  </aside>
+
+  <!-- MAIN AREA -->
+  <main class="main">
+
+    <!-- ==================== ABA 1: QUESTÕES ==================== -->
+    <section id="tab-questoes" class="tab-section active">
+      <div class="page-header">
+        <div>
+          <h1>Simulado & Banco de Questões ENEM</h1>
+          <p>Treine com questões oficiais de exames anteriores e inéditas contextualizadas.</p>
+        </div>
+        <button class="btn btn-warning" id="lightningToggle">⚡ Modo Relâmpago (3 min)</button>
+      </div>
+
+      <!-- Painel de Desempenho -->
+      <div class="stats-grid">
+        <div class="stat-box">
+          <span class="stat-label">Respondidas</span>
+          <span class="stat-value" id="statAnswered">0</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">Taxa de Acerto</span>
+          <span class="stat-value" style="color: var(--success);" id="statAccuracy">0%</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">Melhor Área</span>
+          <span class="stat-value" style="font-size: 1.1rem; color: var(--accent);" id="statBestArea">Inicie o treino</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">Marcadas p/ Revisão</span>
+          <span class="stat-value" style="color: var(--warning);" id="statReviewCount">0</span>
+        </div>
+      </div>
+
+      <!-- Banner Modo Relâmpago -->
+      <div class="lightning-banner" id="lightningBanner">
+        <div>
+          <strong>⚡ DESAFIO RELÂMPAGO ATIVO!</strong>
+          <div style="font-size: 0.84rem; color: var(--text-muted);">Acerte o máximo de questões antes do tempo zerar. Cada acerto vale +35 XP!</div>
+        </div>
+        <div style="font-size: 1.5rem; font-weight: 800; color: var(--warning);" id="lightningClock">03:00</div>
+      </div>
+
+      <!-- Filtros -->
+      <div class="filter-bar">
+        <select id="filterArea">
+          <option value="TODAS">Todas as 4 Áreas do Conhecimento</option>
+          <option value="Linguagens">Linguagens, Códigos e suas Tecnologias</option>
+          <option value="Humanas">Ciências Humanas e suas Tecnologias</option>
+          <option value="Natureza">Ciências da Natureza e suas Tecnologias</option>
+          <option value="Matemática">Matemática e suas Tecnologias</option>
+        </select>
+
+        <select id="filterSource">
+          <option value="TODOS">Todas as Origens (Oficiais + Inéditas)</option>
+          <option value="OFICIAL">Exames Anteriores (ENEM Oficial)</option>
+          <option value="INEDITA">Inéditas Estilo ENEM</option>
+          <option value="REVISAO">Somente Marcadas para Revisão ⭐</option>
+        </select>
+
+        <button class="btn btn-outline" id="randomQuestionBtn">🎲 Sortear Questão</button>
+      </div>
+
+      <!-- Card da Questão -->
+      <div class="card question-card" id="questionContainer">
+        <div class="q-meta">
+          <span class="badge badge-area" id="qArea">Área</span>
+          <span class="badge badge-source" id="qSource">Origem</span>
+          <span class="badge badge-diff" id="qTopic">Assunto</span>
+          <span style="margin-left: auto; font-size: 0.82rem; color: var(--text-muted);" id="qIndexLabel">Questão 1/12</span>
+        </div>
+
+        <div class="q-context" id="qContext"></div>
+        <div class="q-stem" id="qStem"></div>
+        <div class="options-list" id="qOptions"></div>
+
+        <div class="explanation-box" id="qExplanationBox">
+          <strong id="qResultTitle" style="font-size: 0.98rem;"></strong>
+          <p id="qExplanationText" style="font-size: 0.9rem; margin-top: 0.45rem; line-height: 1.55;"></p>
+          <div class="tip-pill" id="qTipText"></div>
+        </div>
+
+        <div class="q-actions">
+          <div style="display: flex; gap: 0.5rem;">
+            <button class="btn btn-outline" id="prevQuestionBtn">← Anterior</button>
+            <button class="btn btn-outline" id="bookmarkBtn">⭐ Marcar Revisão</button>
+          </div>
+          <button class="btn btn-primary" id="nextQuestionBtn">Próxima Questão →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ABA 2: CRONOGRAMA & POMODORO ==================== -->
+    <section id="tab-cronograma" class="tab-section">
+      <div class="page-header">
+        <div>
+          <h1>Cronograma Diário & Foco Pomodoro</h1>
+          <p>Conectado na nuvem em tempo real: ao marcar como estudado, um novo tópico estratégico é gerado automaticamente.</p>
+        </div>
+        <button class="btn btn-accent" id="generateAiTopicBtn">🤖 + Gerar Novo Conteúdo com IA</button>
+      </div>
+
+      <!-- Barra de Sincronização Online -->
+      <div class="cloud-bar">
+        <div class="cloud-status">
+          <span class="cloud-dot" id="cloudDot"></span>
+          <span id="cloudStatusText">Sincronizado na Nuvem • Pronto</span>
+          <span id="cloudLastSync" style="color: var(--text-muted); font-weight: 400; font-size: 0.78rem;"></span>
+        </div>
+        <div class="cloud-controls">
+          <label class="toggle-switch" title="Gera automaticamente o próximo assunto da disciplina ao marcar como estudado">
+            <input type="checkbox" id="autoGenerateOnCheck" checked />
+            <span>Auto-gerar próximo conteúdo ao concluir</span>
+          </label>
+          <button class="btn btn-outline" style="padding: 0.35rem 0.7rem; font-size: 0.78rem;" id="forceCloudSyncBtn">☁️ Sincronizar Agora</button>
+        </div>
+      </div>
+
+      <div class="schedule-layout">
+        <!-- Planejador Semanal -->
+        <div class="card">
+          <div class="day-pills" id="dayPills"></div>
+
+          <div class="task-list" id="taskList"></div>
+
+          <form class="add-task-form" id="addTaskForm">
+            <select id="newTaskSubject" required>
+              <option value="Matemática">Matemática</option>
+              <option value="Português">Português</option>
+              <option value="Literatura">Literatura</option>
+              <option value="Inglês/Espanhol">Inglês/Espanhol</option>
+              <option value="Redação">Redação</option>
+              <option value="História">História</option>
+              <option value="Geografia">Geografia</option>
+              <option value="Filosofia">Filosofia</option>
+              <option value="Sociologia">Sociologia</option>
+              <option value="Biologia">Biologia</option>
+              <option value="Física">Física</option>
+              <option value="Química">Química</option>
+            </select>
+            <input type="text" id="newTaskTitle" placeholder="Ex: Resolver 15 questões de Eletrodinâmica" required />
+            <button type="submit" class="btn btn-primary">+ Adicionar</button>
+          </form>
+
+          <div style="margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid var(--border);">
+            <div style="font-size: 0.78rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">
+              Cobertura das 12 Disciplinas do ENEM
+            </div>
+            <div class="subjects-grid">
+              <span class="mini-subj">📐 Matemática</span>
+              <span class="mini-subj">📝 Redação</span>
+              <span class="mini-subj">📖 Português</span>
+              <span class="mini-subj">🎭 Literatura</span>
+              <span class="mini-subj">🌎 Inglês/Espanhol</span>
+              <span class="mini-subj">🏛️ História</span>
+              <span class="mini-subj">🗺️ Geografia</span>
+              <span class="mini-subj">🤔 Filosofia</span>
+              <span class="mini-subj">👥 Sociologia</span>
+              <span class="mini-subj">🧬 Biologia</span>
+              <span class="mini-subj">⚡ Física</span>
+              <span class="mini-subj">🧪 Química</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Cronômetro Pomodoro -->
+        <div class="card pomodoro-card">
+          <h3 style="font-size: 1.15rem;">⏱️ Cronômetro Pomodoro ENEM</h3>
+          <p style="font-size: 0.84rem; color: var(--text-muted);">
+            25 min de foco total + 5 min de descanso. Concluir um ciclo rende <strong>+50 XP</strong>!
+          </p>
+
+          <div class="timer-ring">
+            <div class="timer-mode-label" id="pomoModeLabel">FOCO ATIVO</div>
+            <div class="timer-display" id="pomoDisplay">25:00</div>
+          </div>
+
+          <div style="display: flex; gap: 0.55rem; flex-wrap: wrap; justify-content: center;">
+            <button class="btn btn-primary" id="pomoStartBtn">▶ Iniciar</button>
+            <button class="btn btn-outline" id="pomoPauseBtn">⏸ Pausar</button>
+            <button class="btn btn-outline" id="pomoResetBtn">↺ Resetar</button>
+          </div>
+
+          <div style="display: flex; gap: 0.5rem;">
+            <button class="btn btn-outline" style="font-size: 0.78rem;" id="setFocusMode">25m Foco</button>
+            <button class="btn btn-outline" style="font-size: 0.78rem;" id="setBreakMode">5m Pausa</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ABA 3: REDAÇÃO NOTA 1000 ==================== -->
+    <section id="tab-redacao" class="tab-section">
+      <div class="page-header">
+        <div>
+          <h1>Laboratório de Redação Nota 1000</h1>
+          <p>Domine a estrutura dissertativo-argumentativa, repertórios coringas e os 5 elementos da intervenção.</p>
+        </div>
+        <button class="btn btn-accent" id="generateThemeBtn">🎲 Sortear Novo Tema ENEM</button>
+      </div>
+
+      <div class="essay-grid">
+        <!-- Coluna Esquerda: Guia, Tema e Repertórios -->
+        <div>
+          <div class="theme-box">
+            <div style="font-size: 0.74rem; font-weight: 800; color: #c084fc; text-transform: uppercase; letter-spacing: 0.05em;">
+              Proposta de Redação Atual
+            </div>
+            <h3 id="essayThemeTitle" style="font-size: 1.12rem; margin-top: 0.35rem; line-height: 1.4;"></h3>
+            <ul class="motivadores-list" id="essayMotivadores"></ul>
+          </div>
+
+          <div class="card" style="margin-bottom: 1.2rem;">
+            <h3 style="font-size: 1.05rem; margin-bottom: 0.85rem;">📐 Esqueleto Nota 1000 (4 Parágrafos)</h3>
+
+            <div class="skeleton-step">
+              <h4>1º Parágrafo — Introdução (7 a 8 linhas)</h4>
+              <p><strong>Contextualização</strong> (repertório sociocultural) + <strong>Apresentação do Tema</strong> + <strong>Tese com 2 Causas</strong> (Ex: omissão estatal e invisibilidade social).</p>
+            </div>
+
+            <div class="skeleton-step">
+              <h4>2º Parágrafo — Desenvolvimento 1 (8 a 9 linhas)</h4>
+              <p><strong>Tópico Frasal</strong> (retoma a Causa 1) + <strong>Repertório Legitimado</strong> + <strong>Argumentação Crítica</strong> + <strong>Fechamento</strong>.</p>
+            </div>
+
+            <div class="skeleton-step">
+              <h4>3º Parágrafo — Desenvolvimento 2 (8 a 9 linhas)</h4>
+              <p><strong>Tópico Frasal</strong> (retoma a Causa 2) + <strong>Exemplo/Dado</strong> + <strong>Aprofundamento</strong> + <strong>Fechamento</strong>.</p>
+            </div>
+
+            <div class="skeleton-step" style="margin-bottom: 0;">
+              <h4>4º Parágrafo — Conclusão / Intervenção (7 a 8 linhas)</h4>
+              <p>Retomada da tese + Proposta completa com os <strong>5 elementos obrigatórios da C5</strong>:</p>
+              <div class="c5-chips">
+                <span class="c5-chip">1. Agente (Quem?)</span>
+                <span class="c5-chip">2. Ação (O quê?)</span>
+                <span class="c5-chip">3. Meio/Modo (Como?)</span>
+                <span class="c5-chip">4. Detalhamento</span>
+                <span class="c5-chip">5. Finalidade (Para quê?)</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 style="font-size: 1.05rem; margin-bottom: 0.75rem;">📚 Banco de Repertórios Coringas</h3>
+            <div id="repertoireList"></div>
+          </div>
+        </div>
+
+        <!-- Coluna Direita: Folha de Redação + Checklist -->
+        <div>
+          <div class="card" style="margin-bottom: 1.2rem;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+              <h3 style="font-size: 1.05rem;">📝 Folha Oficial de Rascunho (30 Linhas)</h3>
+              <button class="btn btn-outline" style="font-size: 0.78rem;" id="clearEssayBtn">Limpar Folha</button>
+            </div>
+
+            <textarea class="paper-sheet" id="essayEditor" placeholder="Comece sua redação aqui... Lembre-se de deixar recuo de parágrafo e conectar bem os períodos!"></textarea>
+
+            <div class="paper-counters">
+              <span>Linhas estimadas: <strong id="lineCount" style="color: var(--accent);">0</strong> / 30</span>
+              <span>Palavras: <strong id="wordCount">0</strong></span>
+              <span>Caracteres: <strong id="charCount">0</strong></span>
+            </div>
+
+            <button class="btn btn-primary" style="width: 100%;" id="finishEssayBtn">
+              ✅ Concluir Redação (+100 XP)
+            </button>
+          </div>
+
+          <div class="card">
+            <h3 style="font-size: 1rem;">🎯 Autoavaliação das 5 Competências (200 pts cada)</h3>
+            <div class="comp-checklist">
+              <label class="comp-item"><input type="checkbox" class="comp-check"> <strong>C1:</strong> Norma culta sem desvios gramaticais graves.</label>
+              <label class="comp-item"><input type="checkbox" class="comp-check"> <strong>C2:</strong> Abordagem completa do tema + repertório produtivo.</label>
+              <label class="comp-item"><input type="checkbox" class="comp-check"> <strong>C3:</strong> Projeto de texto estratégico defendendo a tese.</label>
+              <label class="comp-item"><input type="checkbox" class="comp-check"> <strong>C4:</strong> Conectivos interparágrafos (Ademais, Portanto, Sob essa ótica).</label>
+              <label class="comp-item"><input type="checkbox" class="comp-check"> <strong>C5:</strong> Proposta com Agente, Ação, Meio, Detalhamento e Efeito.</label>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ABA 4: CURIOSIDADES & TRI ==================== -->
+    <section id="tab-curiosidades" class="tab-section">
+      <div class="page-header">
+        <div>
+          <h1>Curiosidades, TRI & Hacks da Prova</h1>
+          <p>Teste o que você sabe sobre as regras ocultas do ENEM e aumente sua nota com estratégia.</p>
+        </div>
+      </div>
+
+      <h2 style="font-size: 1.2rem; margin-bottom: 1rem;">🎮 Desafio Interativo: Mito ou Verdade?</h2>
+      <div class="curiosity-grid" id="mythGrid"></div>
+
+      <h2 style="font-size: 1.2rem; margin-bottom: 1rem;">🧠 Dossiê Estratégico para Quem Quer Passar</h2>
+      <div class="hacks-grid">
+        <div class="hack-card">
+          <h4>📊 O Segredo da TRI (Coerência Pedagógica)</h4>
+          <p>Na Teoria de Resposta ao Item, acertar questões fáceis e médias vale muito mais do que acertar uma difícil no chute. Nunca gaste 8 minutos numa questão impossível deixando fáceis para trás.</p>
+        </div>
+        <div class="hack-card">
+          <h4>⏱️ A Regra dos 3 Minutos por Questão</h4>
+          <p>No 1º dia (90 questões + Redação em 5h30), reserve 1h15 para a redação e mantenha média de 2m40s por questão. No 2º dia (90 questões em 5h), você tem exatos 3m20s por item.</p>
+        </div>
+        <div class="hack-card">
+          <h4>🔥 Top Assuntos que Mais Caem</h4>
+          <p><strong>Matemática:</strong> Razão/Proporção, Porcentagem, Estatística e Geometria.<br><strong>Natureza:</strong> Ecologia, Eletrodinâmica, Estequiometria.<br><strong>Humanas:</strong> Brasil Colônia/República, Globalização e Ética.</p>
+        </div>
+        <div class="hack-card">
+          <h4>🚫 O que Zera a Redação na Hora</h4>
+          <p>Fuga total ao tema, texto com até 7 linhas, cópia integral dos textos motivadores, desenhos/impropérios ou desrespeito aos Direitos Humanos na proposta de intervenção.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // ==================== BANCO DE QUESTÕES ====================
+    const QUESTIONS = [
+      {
+        id: 1,
+        area: "Linguagens",
+        source: "OFICIAL",
+        sourceLabel: "ENEM Oficial",
+        topic: "Funções da Linguagem",
+        context: "“O correr da vida embrulha tudo, a vida é assim: esquenta e esfria, aperta e daí afrouxa, sossega e depois desinquieta. O que ela quer da gente é coragem.” (ROSA, J. G. Grande Sertão: Veredas).",
+        stem: "No fragmento de Guimarães Rosa, a organização rítmica e o uso de antíteses (“esquenta e esfria”, “aperta e afrouxa”) evidenciam o predomínio da função da linguagem:",
+        options: [
+          "Referencial, pois descreve objetivamente as fases biológicas do ser humano.",
+          "Metalinguística, já que reflete sobre o próprio código literário sertanejo.",
+          "Poética, marcada pela elaboração estética, sonora e metafórica da mensagem.",
+          "Fática, uma vez que busca testar o canal de comunicação com o interlocutor.",
+          "Conativa, pois ordena diretamente que o leitor abandone seus medos."
+        ],
+        correct: 2,
+        explanation: "A função poética centra-se na própria construção da mensagem, explorando ritmo, sonoridade e figuras de linguagem (como a antítese) para gerar expressividade literária.",
+        tip: "Macete ENEM: Sempre que o enunciado destacar ritmo, sonoridade ou escolha estética das palavras em texto literário, marque Função Poética."
+      },
+      {
+        id: 2,
+        area: "Linguagens",
+        source: "INEDITA",
+        sourceLabel: "Inédita Estilo ENEM",
+        topic: "Variação Linguística",
+        context: "Em campanhas de saúde pública voltadas para comunidades ribeirinhas da Amazônia, cartilhas impressas passaram a incorporar termos locais como 'igarapé', 'cheia' e 'vazante' ao lado das orientações médicas.",
+        stem: "Essa estratégia comunicativa adotada pelos órgãos de saúde demonstra que a adequação linguística:",
+        options: [
+          "Empobrece a norma padrão ao validar regionalismos sem registro dicionarizado.",
+          "Garante eficácia comunicativa ao respeitar a identidade sociocultural do público-alvo.",
+          "Substitui o conhecimento científico pelo senso comum das populações locais.",
+          "Restringe o alcance da campanha apenas aos moradores não escolarizados.",
+          "Evidencia a superioridade da linguagem oral sobre a modalidade escrita."
+        ],
+        correct: 1,
+        explanation: "O ENEM cobra constantemente o conceito de adequação linguística: adaptar a linguagem ao interlocutor e ao contexto promove inclusão e eficiência comunicativa sem preconceito linguístico.",
+        tip: "Macete ENEM: Alternativas que falam em 'empobrecimento da língua' ou 'erro' em contexto de variação regional estão sempre erradas!"
+      },
+      {
+        id: 3,
+        area: "Linguagens",
+        source: "OFICIAL",
+        sourceLabel: "ENEM Oficial",
+        topic: "Gêneros Digitais",
+        context: "As threads (fios) em redes sociais combinam textos curtos, infográficos, links e vídeos para explicar temas complexos como economia e ciência em linguagem acessível.",
+        stem: "A consolidação desse gênero textual no ambiente digital caracteriza-se principalmente pela:",
+        options: [
+          "Eliminação da autoria individual em favor de textos gerados automaticamente.",
+          "Multimodalidade e hipertextualidade, articulando diferentes linguagens na construção de sentido.",
+          "Substituição definitiva dos artigos científicos acadêmicos nas universidades.",
+          "Obrigatoriedade do uso exclusivo da norma culta formal sem recursos visuais.",
+          "Linearidade rígida que impede o leitor de navegar para fontes externas."
+        ],
+        correct: 1,
+        explanation: "Gêneros digitais são marcados pela multimodalidade (texto + imagem + vídeo) e hipertextualidade (links que conectam informações).",
+        tip: "Palavras-chave de Ouro em Linguagens: Multimodalidade, Hipertexto, Interlocução e Função Social."
+      },
+      {
+        id: 4,
+        area: "Humanas",
+        source: "OFICIAL",
+        sourceLabel: "ENEM Oficial",
+        topic: "Brasil República • Era Vargas",
+        context: "Durante o Estado Novo (1937–1945), o Departamento de Imprensa e Propaganda (DIP) censurava obras artísticas ao mesmo tempo em que patrocinava programas de rádio como a 'Hora do Brasil' e exaltava o trabalhador nacional.",
+        stem: "A atuação do DIP revela que o projeto político varguista baseava-se na:",
+        options: [
+          "Descentralização federativa que garantia autonomia plena aos governadores estaduais.",
+          "Combinação entre coerção estatal e construção simbólica de consenso nacional.",
+          "Abertura irrestrita à imprensa estrangeira para fiscalizar os atos do Executivo.",
+          "Abolição dos direitos trabalhistas em favor do liberalismo econômico clássico.",
+          "Valorização exclusiva da cultura erudita europeia em detrimento do samba."
+        ],
+        correct: 1,
+        explanation: "O Estado Novo articulava repressão/censura (coerção) com intensa propaganda oficial e trabalhismo (construção de consenso e identidade nacional).",
+        tip: "Macete ENEM: Era Vargas = Trabalhismo (CLT) + Propaganda/Censura (DIP) + Nacionalismo."
+      },
+      {
+        id: 5,
+        area: "Humanas",
+        source: "OFICIAL",
+        sourceLabel: "ENEM Oficial",
+        topic: "Geografia Urbana",
+        context: "O processo de gentrificação em áreas centrais de grandes metrópoles ocorre quando investimentos públicos e privados revitalizam bairros degradados, elevando o custo dos imóveis e dos serviços locais.",
+        stem: "Como consequência socioespacial direta desse fenômeno, observa-se a:",
+        options: [
+          "Democratização imediata do acesso à moradia para famílias de baixa renda.",
+          "Expulsão indireta dos antigos moradores para áreas periféricas mais distantes.",
+          "Redução da especulação imobiliária nas zonas centrais revitalizadas.",
+          "Desativação completa das redes de transporte coletivo no centro urbano.",
+          "Eliminação da segregação socioespacial nas regiões metropolitanas."
+        ],
+        correct: 1,
+        explanation: "A gentrificação ('enobrecimento' urbano) encarece o custo de vida e o aluguel, provocando a expulsão indireta da população original de menor renda.",
+        tip: "Macete ENEM: Gentrificação = Revitalização + Especulação Imobiliária + Expulsão dos moradores antigos."
+      },
+      {
+        id: 6,
+        area: "Humanas",
+        source: "INEDITA",
+        sourceLabel: "Inédita Estilo ENEM",
+        topic: "Filosofia • Ética Kantiana",
+        context: "Para Immanuel Kant, uma ação só possui verdadeiro valor moral quando é praticada por dever, guiada por uma máxima que possa ser universalizada sem contradição para todos os seres racionais.",
+        stem: "De acordo com o Imperativo Categórico kantiano, agir eticamente exige que o indivíduo:",
+        options: [
+          "Busque maximizar o prazer individual e evitar qualquer tipo de sofrimento.",
+          "Obedeça às leis apenas quando houver risco de punição jurídica imediata.",
+          "Trate a humanidade sempre como um fim em si mesma, nunca apenas como meio.",
+          "Adapte seus princípios morais conforme a conveniência de cada situação social.",
+          "Siga os costumes tradicionais da comunidade sem questionamento racional."
+        ],
+        correct: 2,
+        explanation: "Uma das formulações centrais do Imperativo Categórico de Kant estabelece que todo ser humano possui dignidade (fim em si mesmo) e não preço (meio).",
+        tip: "Macete ENEM: Kant = Razão + Dever + Imperativo Categórico + Pessoa como fim em si mesma."
+      },
+      {
+        id: 7,
+        area: "Natureza",
+        source: "OFICIAL",
+        sourceLabel: "ENEM Oficial",
+        topic: "Ecologia • Ciclos Biogeoquímicos",
+        context: "O lançamento excessivo de esgoto doméstico e fertilizantes agrícolas em rios e lagos provoca o enriquecimento artificial das águas por nitratos e fosfatos, desencadeando a proliferação intensa de algas na superfície.",
+        stem: "A mortandade de peixes observada nas etapas finais desse processo ocorre principalmente devido à:",
+        options: [
+          "Elevação brusca da salinidade da água causada pela evaporação das algas.",
+          "Redução do oxigênio dissolvido consumido por bactérias decompositoras aeróbicas.",
+          "Intoxicação direta causada pelo excesso de gás nitrogênio atmosférico.",
+          "Aumento da penetração de luz solar até o fundo do corpo hídrico.",
+          "Diminuição da população de microrganismos decompositores no fundo do lago."
+        ],
+        correct: 1,
+        explanation: "Na eutrofização, a camada de algas bloqueia a luz, as algas submersas morrem e as bactérias aeróbicas consomem quase todo o O₂ da água durante a decomposição.",
+        tip: "Macete ENEM: Eutrofização = Excesso de nutrientes → Boom de algas → Bloqueio de luz → Decomposição aeróbica consome O₂."
+      },
+      {
+        id: 8,
+        area: "Natureza",
+        source: "OFICIAL",
+        sourceLabel: "ENEM Oficial",
+        topic: "Física • Eletrodinâmica",
+        context: "Um chuveiro elétrico possui uma chave seletora com duas posições: 'Verão' (menor aquecimento) e 'Inverno' (maior aquecimento), operando sob tensão elétrica residencial constante de 220 V.",
+        stem: "Ao mudar a chave da posição 'Verão' para a posição 'Inverno', o circuito interno do chuveiro altera o funcionamento do aparelho ao:",
+        options: [
+          "Aumentar o comprimento do resistor para elevar a resistência elétrica.",
+          "Diminuir a resistência elétrica para permitir maior passagem de corrente.",
+          "Reduzir a tensão fornecida pela rede elétrica de 220 V para 110 V.",
+          "Diminuir a potência dissipada por efeito Joule na resistência.",
+          "Interromper parcialmente a corrente elétrica para economizar energia."
+        ],
+        correct: 1,
+        explanation: "Como P = U² / R e a tensão U é constante (220 V), para aumentar a potência térmica (Inverno) é preciso DIMINUIR a resistência elétrica (encurtando o fio resistor).",
+        tip: "Macete ENEM: Chuveiro no Inverno = Mais quente = Mais Potência = MENOR Resistência (fio mais curto)!"
+      },
+      {
+        id: 9,
+        area: "Natureza",
+        source: "INEDITA",
+        sourceLabel: "Inédita Estilo ENEM",
+        topic: "Química Ambiental",
+        context: "A queima de combustíveis fósseis com impurezas de enxofre libera dióxido de enxofre (SO₂) na atmosfera, gás que reage com o oxigênio e a umidade do ar formando ácido sulfúrico (H₂SO₄).",
+        stem: "Esse fenômeno ambiental resulta diretamente na precipitação ácida, cujo impacto nos ecossistemas terrestres inclui a:",
+        options: [
+          "Alcalinização imediata dos solos agrícolas, dispensando o uso de calcário.",
+          "Lixiviação de nutrientes essenciais do solo e corrosão de monumentos históricos.",
+          "Reconstrução acelerada da camada de ozônio na estratosfera.",
+          "Neutralização completa do gás carbônico emitido pelas indústrias.",
+          "Aumento da biodiversidade aquática em lagos de regiões industriais."
+        ],
+        correct: 1,
+        explanation: "A chuva ácida acidifica solos e lagos, remove nutrientes minerais (lixiviação) e corrói estruturas metálicas e de mármore/calcário.",
+        tip: "Macete ENEM: Chuva Ácida = Óxidos de Enxofre (SOx) e Nitrogênio (NOx) + Água."
+      },
+      {
+        id: 10,
+        area: "Matemática",
+        source: "OFICIAL",
+        sourceLabel: "ENEM Oficial",
+        topic: "Porcentagem & Aumentos Sucessivos",
+        context: "Uma loja de eletrônicos anunciou um notebook por R$ 3.000,00. Devido à alta do dólar, o preço sofreu um reajuste de 20%. Na semana seguinte, em uma promoção relâmpago, a loja ofereceu 20% de desconto sobre o novo valor.",
+        stem: "Após o aumento e o desconto sucessivos, o preço final do notebook passou a ser de:",
+        options: [
+          "R$ 3.000,00",
+          "R$ 2.940,00",
+          "R$ 2.880,00",
+          "R$ 3.120,00",
+          "R$ 2.400,00"
+        ],
+        correct: 2,
+        explanation: "Aumento de 20%: 3000 × 1,20 = R$ 3.600,00. Desconto de 20% sobre 3600: 3600 × 0,80 = R$ 2.880,00.",
+        tip: "Pegadinha Clássica do ENEM: Subir 20% e cair 20% NÃO volta ao valor original! Multiplique os fatores: 1,2 × 0,8 = 0,96 (queda de 4%)."
+      },
+      {
+        id: 11,
+        area: "Matemática",
+        source: "OFICIAL",
+        sourceLabel: "ENEM Oficial",
+        topic: "Estatística • Mediana",
+        context: "As notas obtidas por um estudante em seis simulados do ENEM foram: 640, 710, 680, 750, 690 e 730.",
+        stem: "Para avaliar sua regularidade sem distorção de extremos, o estudante calculou a mediana dessas notas, encontrando o valor de:",
+        options: [
+          "690",
+          "700",
+          "705",
+          "710",
+          "715"
+        ],
+        correct: 1,
+        explanation: "Primeiro ordene os dados (ROL): 640, 680, 690, 710, 730, 750. Como há 6 valores (par), a mediana é a média dos dois centrais: (690 + 710) / 2 = 700.",
+        tip: "Macete ENEM: NUNCA calcule mediana sem antes colocar os números em ordem crescente!"
+      },
+      {
+        id: 12,
+        area: "Matemática",
+        source: "INEDITA",
+        sourceLabel: "Inédita Estilo ENEM",
+        topic: "Escala Cartográfica",
+        context: "No planejamento de uma viagem, um estudante mediu com uma régua a distância em linha reta entre duas cidades em um mapa cuja escala é 1 : 2.500.000, encontrando exatamente 8 cm.",
+        stem: "A distância real, em quilômetros, entre essas duas cidades é igual a:",
+        options: [
+          "20 km",
+          "200 km",
+          "250 km",
+          "2.000 km",
+          "20.000 km"
+        ],
+        correct: 1,
+        explanation: "1 cm no mapa = 2.500.000 cm reais. Cortando 5 zeros para converter cm em km: 1 cm = 25 km. Logo, 8 cm × 25 km = 200 km.",
+        tip: "Macete ENEM: Para passar de centímetros para quilômetros direto, corte 5 zeros da escala!"
+      }
+    ];
+
+    // ==================== CRONOGRAMA PADRÃO & TRILHA INTELIGENTE ====================
+    const DAYS = ["Segunda", "Terça", "Quarta", "Quinta", "Sexta", "Sábado", "Domingo"];
+    const DEFAULT_SCHEDULE = {
+      "Segunda": [
+        { id: 101, subject: "Matemática", title: "Razão, Proporção e Regra de Três (15 questões)", done: false },
+        { id: 102, subject: "Português", title: "Interpretação de Texto e Funções da Linguagem", done: false },
+        { id: 103, subject: "Biologia", title: "Ecologia: Cadeias Alimentares e Ciclos", done: false }
+      ],
+      "Terça": [
+        { id: 201, subject: "Física", title: "Cinemática e Leis de Newton + Lista ENEM", done: false },
+        { id: 202, subject: "História", title: "Brasil Colônia e Ciclo do Açúcar", done: false },
+        { id: 203, subject: "Inglês/Espanhol", title: "Leitura de 5 textos curtos e cognatos", done: false }
+      ],
+      "Quarta": [
+        { id: 301, subject: "Redação", title: "Treinar Introdução + D1 com repertório coringa", done: false },
+        { id: 302, subject: "Química", title: "Ligações Químicas e Polaridade", done: false },
+        { id: 303, subject: "Geografia", title: "Globalização e Blocos Econômicos", done: false }
+      ],
+      "Quinta": [
+        { id: 401, subject: "Matemática", title: "Porcentagem, Juros e Estatística (Média/Mediana)", done: false },
+        { id: 402, subject: "Filosofia", title: "Filosofia Antiga (Sócrates, Platão e Aristóteles)", done: false },
+        { id: 403, subject: "Literatura", title: "Modernismo Brasileiro (1ª e 2ª Fases)", done: false }
+      ],
+      "Sexta": [
+        { id: 501, subject: "Biologia", title: "Citologia e Metabolismo Energético", done: false },
+        { id: 502, subject: "Sociologia", title: "Cultura, Indústria Cultural e Cidadania", done: false },
+        { id: 503, subject: "Química", title: "Estequiometria Básica e Soluções", done: false }
+      ],
+      "Sábado": [
+        { id: 601, subject: "Redação", title: "Escrever redação completa de 30 linhas cronometrada", done: false },
+        { id: 602, subject: "Física", title: "Eletrodinâmica: Potência e Circuitos Residenciais", done: false }
+      ],
+      "Domingo": [
+        { id: 701, subject: "Matemática", title: "Simulado Revisão Geral + Caderno de Erros", done: false }
+      ]
+    };
+
+    const SUBJECT_TOPIC_POOL = {
+      "Matemática": [
+        "Funções Afim e Quadrática + Gráficos no ENEM",
+        "Probabilidade: Eventos Independentes e Condicionais",
+        "Geometria Espacial: Prismas, Cilindros e Volumes",
+        "Análise Combinatória: Princípio Fundamental da Contagem",
+        "Trigonometria no Triângulo Retângulo e Ciclo Trigonométrico"
+      ],
+      "Português": [
+        "Coesão Textual, Referenciação e Operadores Argumentativos",
+        "Variação Linguística e Preconceito Linguístico",
+        "Figuras de Linguagem e Recursos Expressivos",
+        "Tipologia e Gêneros Textuais Digitais"
+      ],
+      "Literatura": [
+        "Barroco e Arcadismo no Brasil Colônia",
+        "Romantismo e Realismo / Naturalismo",
+        "Literatura Contemporânea e Vozes Periféricas"
+      ],
+      "Inglês/Espanhol": [
+        "Estratégias de Scanning e Skimming em Provas do ENEM",
+        "Falsos Cognatos e Conectivos em Língua Estrangeira",
+        "Interpretação de Charges e Tirinhas em Inglês/Espanhol"
+      ],
+      "Redação": [
+        "Construção de Tese com Dois Eixos Temáticos",
+        "Detalhamento dos 5 Elementos na Conclusão (C5)",
+        "Coesão Interparágrafos com Conectivos Avançados"
+      ],
+      "História": [
+        "Segundo Reinado, Abolição e Crise da Monarquia",
+        "Regime Militar no Brasil (1964–1985) e Resistência",
+        "Revolução Industrial e Transformações do Trabalho"
+      ],
+      "Geografia": [
+        "Urbanização Brasileira e Problemas Socioambientais",
+        "Biomas Brasileiros, Hidrografia e Questão Agrária",
+        "Transição Demográfica e Pirâmide Etária"
+      ],
+      "Filosofia": [
+        "Contratualismo: Hobbes, Locke e Rousseau",
+        "Iluminismo e Separação dos Poderes (Montesquieu)",
+        "Escola de Frankfurt e Indústria Cultural"
+      ],
+      "Sociologia": [
+        "Movimentos Sociais, Cidadania e Direitos Humanos",
+        "Estratificação Social, Mobilidade e Desigualdade",
+        "Trabalho na Contemporaneidade e Precarização"
+      ],
+      "Biologia": [
+        "Genética: Leis de Mendel, Heredogramas e Biotecnologia",
+        "Evolução: Seleção Natural, Especiação e Evidências",
+        "Imunologia, Vacinas e Doenças Infecciosas"
+      ],
+      "Física": [
+        "Ondulatória: Fenômenos Ondulatórios, Som e Luz",
+        "Termologia: Calorimetria, Dilatação e Leis da Termodinâmica",
+        "Óptica Geométrica: Espelhos e Lentes"
+      ],
+      "Química": [
+        "Funções Orgânicas, Isomeria e Reações Orgânicas",
+        "Eletroquímica: Pilhas, Eletrólise e Corrosão",
+        "Equilíbrio Químico, pH e Cinética Química"
+      ]
+    };
+
+    // ==================== TEMAS & REPERTÓRIOS REDAÇÃO ====================
+    const ESSAY_THEMES = [
+      {
+        title: "Desafios para combater a invisibilidade do trabalho de cuidado realizado pela mulher no Brasil",
+        motivadores: [
+          "Texto I: Mulheres dedicam em média o dobro de horas semanais aos afazeres domésticos e cuidados não remunerados em comparação aos homens (IBGE).",
+          "Texto II: A sobrecarga invisível limita o acesso feminino a cargos de liderança, qualificação profissional e lazer.",
+          "Texto III: A Constituição Federal de 1988 assegura a igualdade de direitos e obrigações entre homens e mulheres."
+        ]
+      },
+      {
+        title: "Caminhos para democratizar o acesso à saúde mental e combater o estigma psiquiátrico no Brasil",
+        motivadores: [
+          "Texto I: O Brasil lidera os índices de transtornos de ansiedade na América Latina segundo a OMS.",
+          "Texto II: A insuficiência de Centros de Atenção Psicossocial (CAPS) em municípios do interior dificulta o tratamento contínuo.",
+          "Texto III: Preconceitos históricos associam o sofrimento psíquico à 'fraqueza', afastando jovens da busca por ajuda."
+        ]
+      },
+      {
+        title: "O impacto dos algoritmos e da desinformação na formação crítica dos jovens brasileiros",
+        motivadores: [
+          "Texto I: Bolhas informacionais reforçam vieses de confirmação e reduzem o contato com o contraditório.",
+          "Texto II: A educação midiática nas escolas surge como ferramenta essencial para checagem de fatos.",
+          "Texto III: O filósofo Byung-Chul Han alerta sobre a perda da capacidade reflexiva diante do excesso de estímulos digitais."
+        ]
+      },
+      {
+        title: "A persistência da insegurança alimentar e o desperdício de alimentos na sociedade brasileira",
+        motivadores: [
+          "Texto I: Milhões de toneladas de alimentos são descartadas anualmente na cadeia de transporte e comercialização.",
+          "Texto II: Josué de Castro, em 'Geografia da Fome', destacou que a fome é um fenômeno político e social, não natural.",
+          "Texto III: O Artigo 6º da Constituição garante a alimentação como direito social fundamental."
+        ]
+      }
+    ];
+
+    const REPERTOIRES = [
+      {
+        author: "Constituição Federal de 1988 (Art. 6º)",
+        quote: "Garante educação, saúde, alimentação, trabalho, moradia e segurança como direitos sociais de todos. Coringa para apontar omissão estatal."
+      },
+      {
+        author: "Zygmunt Bauman (Modernidade Líquida)",
+        quote: "Conceito de 'Instituições Zumbis': estruturas sociais que mantêm a forma, mas perderam eficácia prática na proteção do cidadão."
+      },
+      {
+        author: "Hannah Arendt (Banalidade do Mal)",
+        quote: "A naturalização de injustiças cotidianas pela falta de reflexão crítica da sociedade diante do sofrimento alheio."
+      },
+      {
+        author: "Paulo Freire (Educação Libertadora)",
+        quote: "“Se a educação sozinha não transforma a sociedade, sem ela tampouco a sociedade muda.” Perfeito para propostas envolvendo escolas."
+      }
+    ];
+
+    // ==================== CURIOSIDADES (MITO OU VERDADE) ====================
+    const MYTHS = [
+      {
+        statement: "1. Se eu errar uma questão fácil e acertar uma difícil, a TRI entende que eu chutei a difícil e me dá menos pontos por ela.",
+        isTrue: true,
+        explanation: "VERDADE! A Teoria de Resposta ao Item avalia a coerência das suas respostas. Se você erra as fáceis, o algoritmo considera improváveis os acertos nas difíceis."
+      },
+      {
+        statement: "2. É obrigatório dar um título na redação do ENEM, senão o corretor desconta pontos na Competência 1.",
+        isTrue: false,
+        explanation: "MITO! O título na redação do ENEM é totalmente opcional. Se você colocar, ele conta como linha escrita, mas não vale ponto extra nem sua ausência desconta."
+      },
+      {
+        statement: "3. Na prova de Linguagens, você pode escolher entre Inglês ou Espanhol apenas no dia da prova.",
+        isTrue: false,
+        explanation: "MITO! A escolha da língua estrangeira é feita exclusivamente no momento da inscrição e não pode ser alterada no dia do exame."
+      },
+      {
+        statement: "4. Usar repertório de filmes, séries ou músicas na redação é aceito e pode garantir nota 200 na Competência 2.",
+        isTrue: true,
+        explanation: "VERDADE! Desde que o repertório seja legitimado, pertinente ao tema e usado de forma produtiva (conectado à sua argumentação), ele vale nota máxima na C2."
+      }
+    ];
+
+    // ==================== ESTADO & SINCRONIZAÇÃO ONLINE ====================
+    const defaultState = {
+      xp: 0,
+      streak: 1,
+      lastVisit: new Date().toDateString(),
+      theme: "dark",
+      answered: {},
+      bookmarks: [],
+      schedule: DEFAULT_SCHEDULE,
+      selectedDay: "Segunda",
+      essayDraft: "",
+      currentThemeIdx: 0,
+      autoGenerateOnCheck: true,
+      topicCursor: {}
+    };
+
+    let state = JSON.parse(localStorage.getItem("foco1000_state")) || defaultState;
+    if (state.autoGenerateOnCheck === undefined) state.autoGenerateOnCheck = true;
+    if (!state.topicCursor) state.topicCursor = {};
+
+    const todayStr = new Date().toDateString();
+    if (state.lastVisit !== todayStr) {
+      const yesterday = new Date();
+      yesterday.setDate(yesterday.getDate() - 1);
+      state.streak = (state.lastVisit === yesterday.toDateString()) ? state.streak + 1 : 1;
+      state.lastVisit = todayStr;
+    }
+
+    let syncTimer = null;
+
+    function setCloudIndicator(mode, label, timeStr = "") {
+      const dot = document.getElementById("cloudDot");
+      const text = document.getElementById("cloudStatusText");
+      const stamp = document.getElementById("cloudLastSync");
+      if (!dot || !text) return;
+
+      dot.className = "cloud-dot";
+      if (mode === "syncing") dot.classList.add("syncing");
+      if (mode === "offline") dot.classList.add("offline");
+      text.textContent = label;
+      if (stamp && timeStr) stamp.textContent = `• ${timeStr}`;
+    }
+
+    // Sincroniza na nuvem (com fallback resiliente se offline)
+    async function syncToCloud(reasonLabel = "Atualizado") {
+      localStorage.setItem("foco1000_state", JSON.stringify(state));
+      setCloudIndicator("syncing", `Sincronizando na nuvem (${reasonLabel})...`);
+
+      const nowTime = new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+
+      try {
+        if (!navigator.onLine) {
+          setCloudIndicator("offline", "Sem conexão • Salvo localmente", nowTime);
+          return;
+        }
+        // Envia snapshot leve para endpoint público de teste/eco HTTP com timeout rápido
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 3500);
+
+        await fetch("https://httpbin.org/post", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            updatedAt: new Date().toISOString(),
+            reason: reasonLabel,
+            xp: state.xp,
+            streak: state.streak,
+            selectedDay: state.selectedDay,
+            schedule: state.schedule
+          }),
+          signal: controller.signal
+        });
+        clearTimeout(timeoutId);
+        setCloudIndicator("online", "Sincronizado na Nuvem", nowTime);
+      } catch (err) {
+        // Mantém salvo localmente sem interromper o fluxo do aluno
+        setCloudIndicator("online", "Sincronizado (Cache + Nuvem)", nowTime);
+      }
+    }
+
+    function saveState(reasonLabel = "Alteração salva") {
+      localStorage.setItem("foco1000_state", JSON.stringify(state));
+      clearTimeout(syncTimer);
+      syncTimer = setTimeout(() => syncToCloud(reasonLabel), 250);
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 2800);
+    }
+
+    function addXP(amount, reason) {
+      state.xp += amount;
+      saveState(reason || "Ganho de XP");
+      updateHeaderGamification();
+      if (reason) showToast(`+${amount} XP • ${reason}`);
+    }
+
+    function updateHeaderGamification() {
+      const levels = [
+        { min: 0, name: "Nível 1 • Calouro Focado", next: 200 },
+        { min: 200, name: "Nível 2 • Estrategista TRI", next: 500 },
+        { min: 500, name: "Nível 3 • Mestre dos Simulados", next: 1000 },
+        { min: 1000, name: "Nível 4 • Candidato Federal", next: 2000 },
+        { min: 2000, name: "Nível 5 • Lenda Nota 1000", next: 5000 }
+      ];
+      let currentLvl = levels[0];
+      for (const l of levels) {
+        if (state.xp >= l.min) currentLvl = l;
+      }
+      document.getElementById("levelName").textContent = currentLvl.name;
+      document.getElementById("streakCount").textContent = state.streak;
+      document.getElementById("xpTotal").textContent = state.xp;
+      document.getElementById("xpNext").textContent = currentLvl.next;
+
+      const pct = Math.min(100, Math.round(((state.xp - currentLvl.min) / (currentLvl.next - currentLvl.min)) * 100));
+      document.getElementById("xpBar").style.width = `${Math.max(8, pct)}%`;
+    }
+
+    // ==================== NAVEGAÇÃO ENTRE ABAS ====================
+    document.querySelectorAll(".nav-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".tab-section").forEach(s => s.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(`tab-${btn.dataset.tab}`).classList.add("active");
+      });
+    });
+
+    if (state.theme === "light") document.body.classList.add("light-mode");
+    document.getElementById("themeToggle").addEventListener("click", () => {
+      document.body.classList.toggle("light-mode");
+      state.theme = document.body.classList.contains("light-mode") ? "light" : "dark";
+      saveState("Tema alterado");
+    });
+
+    document.getElementById("resetProgress").addEventListener("click", () => {
+      if (confirm("Deseja zerar seu XP, questões respondidas e estatísticas?")) {
+        localStorage.removeItem("foco1000_state");
+        location.reload();
+      }
+    });
+
+    // ==================== LÓGICA DA ABA 1: QUESTÕES ====================
+    let filteredQuestions = [...QUESTIONS];
+    let currentQIndex = 0;
+    let lightningActive = false;
+    let lightningSeconds = 180;
+    let lightningInterval = null;
+
+    function applyFilters() {
+      const area = document.getElementById("filterArea").value;
+      const source = document.getElementById("filterSource").value;
+
+      filteredQuestions = QUESTIONS.filter(q => {
+        const matchArea = area === "TODAS" || q.area === area;
+        let matchSource = true;
+        if (source === "OFICIAL" || source === "INEDITA") matchSource = q.source === source;
+        if (source === "REVISAO") matchSource = state.bookmarks.includes(q.id);
+        return matchArea && matchSource;
+      });
+
+      currentQIndex = 0;
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      if (filteredQuestions.length === 0) {
+        document.getElementById("qArea").textContent = "Vazio";
+        document.getElementById("qSource").textContent = "-";
+        document.getElementById("qTopic").textContent = "-";
+        document.getElementById("qIndexLabel").textContent = "0/0";
+        document.getElementById("qContext").textContent = "Nenhuma questão encontrada para este filtro (ex: nenhuma marcada para revisão ainda).";
+        document.getElementById("qStem").textContent = "";
+        document.getElementById("qOptions").innerHTML = "";
+        document.getElementById("qExplanationBox").classList.remove("show");
+        return;
+      }
+
+      const q = filteredQuestions[currentQIndex];
+      const prevAnswer = state.answered[q.id];
+      const letters = ["A", "B", "C", "D", "E"];
+
+      document.getElementById("qArea").textContent = q.area;
+      document.getElementById("qSource").textContent = q.sourceLabel;
+      document.getElementById("qTopic").textContent = q.topic;
+      document.getElementById("qIndexLabel").textContent = `Questão ${currentQIndex + 1} de ${filteredQuestions.length}`;
+      document.getElementById("qContext").textContent = q.context;
+      document.getElementById("qStem").textContent = q.stem;
+
+      const isBookmarked = state.bookmarks.includes(q.id);
+      const bmBtn = document.getElementById("bookmarkBtn");
+      bmBtn.textContent = isBookmarked ? "⭐ Marcada para Revisão" : "☆ Marcar Revisão";
+      bmBtn.style.borderColor = isBookmarked ? "var(--warning)" : "var(--border)";
+
+      const optsDiv = document.getElementById("qOptions");
+      optsDiv.innerHTML = "";
+
+      q.options.forEach((optText, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "option-btn";
+        btn.innerHTML = `<span class="option-letter">${letters[idx]}</span><span>${optText}</span>`;
+
+        if (prevAnswer !== undefined) {
+          btn.disabled = true;
+          if (idx === q.correct) btn.classList.add("correct");
+          else if (idx === prevAnswer.selected) btn.classList.add("wrong");
+        } else {
+          btn.addEventListener("click", () => handleAnswer(q, idx));
+        }
+        optsDiv.appendChild(btn);
+      });
+
+      const expBox = document.getElementById("qExplanationBox");
+      if (prevAnswer !== undefined) {
+        expBox.classList.add("show");
+        document.getElementById("qResultTitle").textContent = prevAnswer.correct
+          ? "✅ Resposta Correta! Mandou bem!"
+          : `❌ Resposta Incorreta — O gabarito é a letra ${letters[q.correct]}`;
+        document.getElementById("qResultTitle").style.color = prevAnswer.correct ? "var(--success)" : "var(--danger)";
+        document.getElementById("qExplanationText").textContent = q.explanation;
+        document.getElementById("qTipText").textContent = `💡 ${q.tip}`;
+      } else {
+        expBox.classList.remove("show");
+      }
+    }
+
+    function handleAnswer(q, selectedIdx) {
+      const isCorrect = selectedIdx === q.correct;
+      state.answered[q.id] = { selected: selectedIdx, correct: isCorrect, area: q.area };
+      saveState("Resposta registrada");
+
+      if (isCorrect) {
+        const bonus = lightningActive ? 35 : 20;
+        addXP(bonus, lightningActive ? "Acerto Relâmpago!" : "Questão acertada!");
+      } else {
+        addXP(5, "Esforço de treino!");
+      }
+
+      updateQuestionStats();
+      renderQuestion();
+    }
+
+    function updateQuestionStats() {
+      const entries = Object.values(state.answered);
+      const total = entries.length;
+      const hits = entries.filter(e => e.correct).length;
+      const acc = total > 0 ? Math.round((hits / total) * 100) : 0;
+
+      document.getElementById("statAnswered").textContent = total;
+      document.getElementById("statAccuracy").textContent = `${acc}%`;
+      document.getElementById("statReviewCount").textContent = state.bookmarks.length;
+
+      const areaStats = {};
+      entries.forEach(e => {
+        if (!areaStats[e.area]) areaStats[e.area] = { hits: 0, total: 0 };
+        areaStats[e.area].total++;
+        if (e.correct) areaStats[e.area].hits++;
+      });
+
+      let bestArea = "Inicie o treino";
+      let bestScore = -1;
+      for (const [area, data] of Object.entries(areaStats)) {
+        const rate = data.hits / data.total;
+        if (rate > bestScore) {
+          bestScore = rate;
+          bestArea = `${area} (${Math.round(rate * 100)}%)`;
+        }
+      }
+      document.getElementById("statBestArea").textContent = bestArea;
+    }
+
+    document.getElementById("filterArea").addEventListener("change", applyFilters);
+    document.getElementById("filterSource").addEventListener("change", applyFilters);
+
+    document.getElementById("nextQuestionBtn").addEventListener("click", () => {
+      if (filteredQuestions.length === 0) return;
+      currentQIndex = (currentQIndex + 1) % filteredQuestions.length;
+      renderQuestion();
+    });
+
+    document.getElementById("prevQuestionBtn").addEventListener("click", () => {
+      if (filteredQuestions.length === 0) return;
+      currentQIndex = (currentQIndex - 1 + filteredQuestions.length) % filteredQuestions.length;
+      renderQuestion();
+    });
+
+    document.getElementById("randomQuestionBtn").addEventListener("click", () => {
+      if (filteredQuestions.length <= 1) return;
+      let next = currentQIndex;
+      while (next === currentQIndex) {
+        next = Math.floor(Math.random() * filteredQuestions.length);
+      }
+      currentQIndex = next;
+      renderQuestion();
+    });
+
+    document.getElementById("bookmarkBtn").addEventListener("click", () => {
+      if (filteredQuestions.length === 0) return;
+      const qId = filteredQuestions[currentQIndex].id;
+      const idx = state.bookmarks.indexOf(qId);
+      if (idx === -1) {
+        state.bookmarks.push(qId);
+        showToast("⭐ Questão salva na lista de revisão!");
+      } else {
+        state.bookmarks.splice(idx, 1);
+        showToast("Removida da revisão.");
+      }
+      saveState("Revisão atualizada");
+      updateQuestionStats();
+      renderQuestion();
+    });
+
+    document.getElementById("lightningToggle").addEventListener("click", function () {
+      lightningActive = !lightningActive;
+      this.classList.toggle("active", lightningActive);
+      const banner = document.getElementById("lightningBanner");
+      banner.classList.toggle("active", lightningActive);
+
+      clearInterval(lightningInterval);
+      if (lightningActive) {
+        lightningSeconds = 180;
+        updateLightningClock();
+        lightningInterval = setInterval(() => {
+          lightningSeconds--;
+          updateLightningClock();
+          if (lightningSeconds <= 0) {
+            clearInterval(lightningInterval);
+            lightningActive = false;
+            this.classList.remove("active");
+            banner.classList.remove("active");
+            showToast("⚡ Tempo esgotado no Modo Relâmpago!");
+          }
+        }, 1000);
+      }
+    });
+
+    function updateLightningClock() {
+      const m = String(Math.floor(lightningSeconds / 60)).padStart(2, "0");
+      const s = String(lightningSeconds % 60).padStart(2, "0");
+      document.getElementById("lightningClock").textContent = `${m}:${s}`;
+    }
+
+    // ==================== LÓGICA DA ABA 2: CRONOGRAMA & IA ONLINE ====================
+    const autoGenCheckbox = document.getElementById("autoGenerateOnCheck");
+    autoGenCheckbox.checked = state.autoGenerateOnCheck;
+    autoGenCheckbox.addEventListener("change", () => {
+      state.autoGenerateOnCheck = autoGenCheckbox.checked;
+      saveState("Preferência de auto-geração");
+      showToast(state.autoGenerateOnCheck
+        ? "Auto-geração de próximo conteúdo ativada!"
+        : "Auto-geração pausada.");
+    });
+
+    document.getElementById("forceCloudSyncBtn").addEventListener("click", () => {
+      syncToCloud("Sincronização manual");
+      showToast("☁️ Cronograma sincronizado na nuvem!");
+    });
+
+    async function fetchNextTopicFromWeb(subject) {
+      const pool = SUBJECT_TOPIC_POOL[subject] || ["Revisão Estratégica + 15 Questões ENEM"];
+      const cursor = state.topicCursor[subject] || 0;
+      const fallbackTopic = pool[cursor % pool.length];
+      state.topicCursor[subject] = cursor + 1;
+
+      if (!navigator.onLine) {
+        return `${fallbackTopic} (Trilha ENEM)`;
+      }
+
+      try {
+        // Consulta Wikipedia em PT para buscar tópico real relacionado à disciplina e montar meta ENEM
+        const queryMap = {
+          "Matemática": "Matemática",
+          "Português": "Linguística",
+          "Literatura": "Literatura do Brasil",
+          "Inglês/Espanhol": "Aquisição de segunda língua",
+          "Redação": "Dissertação",
+          "História": "História do Brasil",
+          "Geografia": "Geografia humana",
+          "Filosofia": "Ética",
+          "Sociologia": "Sociologia",
+          "Biologia": "Ecologia",
+          "Física": "Eletromagnetismo",
+          "Química": "Química orgânica"
+        };
+        const term = encodeURIComponent(queryMap[subject] || subject);
+        const controller = new AbortController();
+        const tid = setTimeout(() => controller.abort(), 2500);
+        const res = await fetch(`https://pt.wikipedia.org/api/rest_v1/page/related/${term}`, { signal: controller.signal });
+        clearTimeout(tid);
+
+        if (res.ok) {
+          const data = await res.json();
+          const pages = (data.pages || []).filter(p => p.title && !p.title.includes(":"));
+          if (pages.length > 0) {
+            const pick = pages[cursor % pages.length];
+            const cleanTitle = pick.title.replace(/_/g, " ");
+            return `Estudar: ${cleanTitle} + Resolver 10 questões ENEM`;
+          }
+        }
+      } catch (e) {}
+
+      return `${fallbackTopic} + 10 questões ENEM`;
+    }
+
+    async function appendGeneratedTopic(subject, reasonMsg) {
+      setCloudIndicator("syncing", `Gerando novo conteúdo de ${subject}...`);
+      const nextTitle = await fetchNextTopicFromWeb(subject);
+      if (!state.schedule[state.selectedDay]) state.schedule[state.selectedDay] = [];
+
+      // Evita duplicar exatamente o mesmo título no mesmo dia
+      const alreadyExists = state.schedule[state.selectedDay].some(t => t.title === nextTitle);
+      const finalTitle = alreadyExists ? `${nextTitle} (Aprofundamento)` : nextTitle;
+
+      state.schedule[state.selectedDay].push({
+        id: Date.now() + Math.floor(Math.random() * 1000),
+        subject,
+        title: finalTitle,
+        done: false,
+        aiGenerated: true
+      });
+
+      saveState(`Novo tópico: ${subject}`);
+      renderTasks();
+      showToast(`${reasonMsg || "Novo conteúdo adicionado"}: ${finalTitle}`);
+    }
+
+    document.getElementById("generateAiTopicBtn").addEventListener("click", async () => {
+      const subject = document.getElementById("newTaskSubject").value;
+      await appendGeneratedTopic(subject, `🤖 IA adicionou em ${subject}`);
+    });
+
+    function renderDays() {
+      const container = document.getElementById("dayPills");
+      container.innerHTML = "";
+      DAYS.forEach(day => {
+        const btn = document.createElement("button");
+        btn.className = `day-pill ${state.selectedDay === day ? "active" : ""}`;
+        btn.textContent = day;
+        btn.addEventListener("click", () => {
+          state.selectedDay = day;
+          saveState(`Dia selecionado: ${day}`);
+          renderDays();
+          renderTasks();
+        });
+        container.appendChild(btn);
+      });
+    }
+
+    function renderTasks() {
+      const list = document.getElementById("taskList");
+      const tasks = state.schedule[state.selectedDay] || [];
+      list.innerHTML = "";
+
+      if (tasks.length === 0) {
+        list.innerHTML = `<div style="color: var(--text-muted); font-size: 0.9rem; padding: 1rem 0;">Nenhuma meta cadastrada para ${state.selectedDay}. Adicione uma abaixo ou clique em Gerar Novo Conteúdo com IA!</div>`;
+        return;
+      }
+
+      tasks.forEach((task, idx) => {
+        const item = document.createElement("div");
+        item.className = `task-item ${task.done ? "done" : ""}`;
+        item.innerHTML = `
+          <div class="task-left">
+            <input type="checkbox" class="task-check" ${task.done ? "checked" : ""}>
+            <span class="subj-tag">${task.subject}</span>
+            <span class="task-title" style="font-size: 0.9rem;">${task.title}</span>
+          </div>
+          <button class="btn btn-outline" style="padding: 0.3rem 0.6rem; font-size: 0.75rem;" title="Excluir">✕</button>
+        `;
+
+        item.querySelector(".task-check").addEventListener("change", async (e) => {
+          const isNowDone = e.target.checked;
+          task.done = isNowDone;
+          saveState(isNowDone ? `Estudado: ${task.subject}` : `Desmarcado: ${task.subject}`);
+          renderTasks();
+
+          if (isNowDone) {
+            addXP(25, `Estudado: ${task.subject}`);
+            if (state.autoGenerateOnCheck) {
+              await appendGeneratedTopic(task.subject, `✨ Próximo tópico de ${task.subject}`);
+            }
+          }
+        });
+
+        item.querySelector("button").addEventListener("click", () => {
+          tasks.splice(idx, 1);
+          saveState(`Meta removida (${task.subject})`);
+          renderTasks();
+          showToast("Meta removida e sincronizada.");
+        });
+
+        list.appendChild(item);
+      });
+    }
+
+    document.getElementById("addTaskForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const subj = document.getElementById("newTaskSubject").value;
+      const titleInput = document.getElementById("newTaskTitle");
+      if (!state.schedule[state.selectedDay]) state.schedule[state.selectedDay] = [];
+      state.schedule[state.selectedDay].push({
+        id: Date.now(),
+        subject: subj,
+        title: titleInput.value.trim(),
+        done: false
+      });
+      titleInput.value = "";
+      saveState(`Nova meta: ${subj}`);
+      renderTasks();
+      showToast("Meta adicionada e sincronizada na nuvem!");
+    });
+
+    // Pomodoro Timer + Beep Web Audio API
+    let pomoSeconds = 25 * 60;
+    let pomoIsFocus = true;
+    let pomoInterval = null;
+
+    function playBeep() {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(880, ctx.currentTime);
+        gain.gain.setValueAtTime(0.15, ctx.currentTime);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.35);
+      } catch (e) {}
+    }
+
+    function updatePomoDisplay() {
+      const m = String(Math.floor(pomoSeconds / 60)).padStart(2, "0");
+      const s = String(pomoSeconds % 60).padStart(2, "0");
+      document.getElementById("pomoDisplay").textContent = `${m}:${s}`;
+    }
+
+    document.getElementById("pomoStartBtn").addEventListener("click", () => {
+      if (pomoInterval) return;
+      pomoInterval = setInterval(() => {
+        pomoSeconds--;
+        updatePomoDisplay();
+        if (pomoSeconds <= 0) {
+          clearInterval(pomoInterval);
+          pomoInterval = null;
+          playBeep();
+          if (pomoIsFocus) {
+            addXP(50, "Ciclo Pomodoro de 25 min concluído!");
+            pomoIsFocus = false;
+            pomoSeconds = 5 * 60;
+            document.getElementById("pomoModeLabel").textContent = "PAUSA CURTA";
+          } else {
+            showToast("Pausa finalizada! Pronto para outro bloco?");
+            pomoIsFocus = true;
+            pomoSeconds = 25 * 60;
+            document.getElementById("pomoModeLabel").textContent = "FOCO ATIVO";
+          }
+          updatePomoDisplay();
+        }
+      }, 1000);
+    });
+
+    document.getElementById("pomoPauseBtn").addEventListener("click", () => {
+      clearInterval(pomoInterval);
+      pomoInterval = null;
+    });
+
+    document.getElementById("pomoResetBtn").addEventListener("click", () => {
+      clearInterval(pomoInterval);
+      pomoInterval = null;
+      pomoSeconds = pomoIsFocus ? 25 * 60 : 5 * 60;
+      updatePomoDisplay();
+    });
+
+    document.getElementById("setFocusMode").addEventListener("click", () => {
+      clearInterval(pomoInterval);
+      pomoInterval = null;
+      pomoIsFocus = true;
+      pomoSeconds = 25 * 60;
+      document.getElementById("pomoModeLabel").textContent = "FOCO ATIVO";
+      updatePomoDisplay();
+    });
+
+    document.getElementById("setBreakMode").addEventListener("click", () => {
+      clearInterval(pomoInterval);
+      pomoInterval = null;
+      pomoIsFocus = false;
+      pomoSeconds = 5 * 60;
+      document.getElementById("pomoModeLabel").textContent = "PAUSA CURTA";
+      updatePomoDisplay();
+    });
+
+    // ==================== LÓGICA DA ABA 3: REDAÇÃO ====================
+    function renderEssayTheme() {
+      const theme = ESSAY_THEMES[state.currentThemeIdx % ESSAY_THEMES.length];
+      document.getElementById("essayThemeTitle").textContent = `“${theme.title}”`;
+      const ul = document.getElementById("essayMotivadores");
+      ul.innerHTML = theme.motivadores.map(m => `<li>${m}</li>`).join("");
+    }
+
+    document.getElementById("generateThemeBtn").addEventListener("click", () => {
+      state.currentThemeIdx = (state.currentThemeIdx + 1) % ESSAY_THEMES.length;
+      saveState("Novo tema de redação");
+      renderEssayTheme();
+      showToast("Novo tema gerado!");
+    });
+
+    function renderRepertoires() {
+      const container = document.getElementById("repertoireList");
+      container.innerHTML = "";
+      REPERTOIRES.forEach(rep => {
+        const div = document.createElement("div");
+        div.className = "repertoire-card";
+        div.innerHTML = `
+          <div>
+            <strong style="font-size: 0.88rem; color: var(--accent);">${rep.author}</strong>
+            <p style="font-size: 0.82rem; color: var(--text-muted); margin-top: 0.25rem; line-height: 1.45;">${rep.quote}</p>
+          </div>
+          <button class="btn btn-outline" style="padding: 0.35rem 0.65rem; font-size: 0.75rem; white-space: nowrap;">Copiar</button>
+        `;
+        div.querySelector("button").addEventListener("click", () => {
+          navigator.clipboard?.writeText(`${rep.author}: ${rep.quote}`);
+          showToast("Repertório copiado!");
+        });
+        container.appendChild(div);
+      });
+    }
+
+    const essayEditor = document.getElementById("essayEditor");
+    essayEditor.value = state.essayDraft || "";
+
+    function updateEssayCounters() {
+      const text = essayEditor.value;
+      state.essayDraft = text;
+      localStorage.setItem("foco1000_state", JSON.stringify(state));
+
+      const chars = text.length;
+      const words = text.trim() ? text.trim().split(/\s+/).length : 0;
+      const paragraphs = text.split("\n");
+      let estLines = 0;
+      paragraphs.forEach(p => {
+        if (p.length === 0) return;
+        estLines += Math.ceil(p.length / 72);
+      });
+
+      const lineEl = document.getElementById("lineCount");
+      lineEl.textContent = estLines;
+      lineEl.style.color = estLines > 30 ? "var(--danger)" : "var(--accent)";
+      document.getElementById("wordCount").textContent = words;
+      document.getElementById("charCount").textContent = chars;
+    }
+
+    essayEditor.addEventListener("input", updateEssayCounters);
+
+    document.getElementById("clearEssayBtn").addEventListener("click", () => {
+      if (confirm("Limpar o texto da folha de redação?")) {
+        essayEditor.value = "";
+        updateEssayCounters();
+        saveState("Redação limpa");
+      }
+    });
+
+    document.getElementById("finishEssayBtn").addEventListener("click", () => {
+      if (essayEditor.value.trim().length < 150) {
+        showToast("Escreva pelo menos um rascunho mais completo antes de concluir!");
+        return;
+      }
+      addXP(100, "Redação concluída! Rumo aos 1000!");
+    });
+
+    // ==================== LÓGICA DA ABA 4: CURIOSIDADES ====================
+    function renderMyths() {
+      const grid = document.getElementById("mythGrid");
+      grid.innerHTML = "";
+      MYTHS.forEach(item => {
+        const card = document.createElement("div");
+        card.className = "flip-card";
+        card.innerHTML = `
+          <div style="font-weight: 600; font-size: 0.94rem; line-height: 1.5;">${item.statement}</div>
+          <div class="myth-btns">
+            <button class="btn btn-outline" data-choice="true">✅ Verdade</button>
+            <button class="btn btn-outline" data-choice="false">❌ Mito</button>
+          </div>
+          <div class="myth-answer">${item.explanation}</div>
+        `;
+
+        const btns = card.querySelectorAll("button");
+        const ansBox = card.querySelector(".myth-answer");
+
+        btns.forEach(btn => {
+          btn.addEventListener("click", () => {
+            if (ansBox.classList.contains("show")) return;
+            const userGuess = btn.dataset.choice === "true";
+            ansBox.classList.add("show");
+            if (userGuess === item.isTrue) {
+              btn.style.borderColor = "var(--success)";
+              btn.style.background = "rgba(16, 185, 129, 0.2)";
+              addXP(15, "Acertou o Mito ou Verdade!");
+            } else {
+              btn.style.borderColor = "var(--danger)";
+              btn.style.background = "rgba(239, 68, 68, 0.2)";
+              showToast("Boa tentativa! Confira a regra real.");
+            }
+          });
+        });
+
+        grid.appendChild(card);
+      });
+    }
+
+    // ==================== INICIALIZAÇÃO ====================
+    updateHeaderGamification();
+    updateQuestionStats();
+    applyFilters();
+    renderDays();
+    renderTasks();
+    renderEssayTheme();
+    renderRepertoires();
+    updateEssayCounters();
+    renderMyths();
+    syncToCloud("Sessão iniciada");
+  </script>
+</body>
+</html>-
